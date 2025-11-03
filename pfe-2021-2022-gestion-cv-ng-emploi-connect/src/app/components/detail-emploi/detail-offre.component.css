@@ -1,0 +1,109 @@
+/* Styles de base */
+body {
+  background-color: #f8f9fa;
+}
+
+/* Style de l'en-tête de la carte */
+.card-header {
+  background-color: #095573;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+
+
+
+/* Style de l'image de l'entreprise */
+.company-img img {
+  max-width: 100px;
+  height: auto;
+  border-radius: 50%; /* Ajout d'une bordure arrondie à l'image */
+}
+
+/* Style du titre du poste */
+.card-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #424f5d;
+}
+
+/* Style du corps de la carte */
+.card-body {
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Bouton d'action central */
+.text-center .btn {
+  background-color: #095573;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background-color 0.3s;
+  display: inline-block;
+  margin-top: 15px;
+}
+
+.text-center .btn:hover {
+  background-color: #F21B6A;
+}
+
+/* Style pour les puces personnalisées */
+.job-requirements ul li::before,
+.job-education ul li::before {
+  content: '\2022';
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+/* Style pour les sections de liste */
+.job-requirements h4,
+.job-education h4 {
+  color: #424f5d;
+  margin-top: 20px;
+}
+
+/* Style pour les informations de l'entreprise */
+.card:nth-child(2) {
+  margin-top: 20px;
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 20px;
+}
+
+/* Style pour les informations de l'entreprise */
+.card:nth-child(2) h4 {
+  color: #333;
+  font-size: 1.5rem;
+}
+
+/* Style pour les informations de l'entreprise */
+.card:nth-child(2) p {
+  font-size: 1rem;
+}
+
+/* Style pour les informations de l'entreprise */
+.card:nth-child(2) ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Style pour les informations de l'entreprise */
+.card:nth-child(2) ul li {
+  margin-bottom: 5px;
+}
+
+/* Style pour les informations de l'entreprise */
+.card:nth-child(2) ul li span {
+  font-weight: bold;
+}
+
+a{
+  text-decoration: none;
+}

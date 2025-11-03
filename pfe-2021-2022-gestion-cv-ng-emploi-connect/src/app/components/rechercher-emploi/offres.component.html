@@ -1,0 +1,153 @@
+<!-- RECHERCHE D'EMPLOI -->
+<mat-card class="job-search-card">
+  <!-- ... (other card content) ... -->
+
+  <mat-card-content class="job-search-content">
+    <form class="job-search-form">
+      <mat-form-field class="job-search-field">
+        <input matInput placeholder="Titre du poste" [(ngModel)]="poste" name="poste" />
+      </mat-form-field>
+<!--
+      <mat-form-field class="job-search-field">
+        <input matInput placeholder="Lieu" [(ngModel)]="location" name="location" />
+      </mat-form-field> -->
+
+      <button mat-raised-button color="primary" class="search-button" (click)="searchJobs()">
+        Rechercher
+      </button>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+<div class="grandDiv">
+  <!-- FILTRE -->
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="sidebar">
+          <h2>Filtres</h2>
+
+          <form (ngSubmit)="effectuerRecherche()">
+            <div class="form-group">
+              <label for="filter-datePublication">Publié il y a :</label>
+              <select id="filter-datePublication" name="datePublication"
+                [(ngModel)]="parametresRecherche.datePublication">
+                <option value="">Toutes les dates</option>
+                <option value="3">3 jours</option>
+                <option value="7">Une semaine</option>
+                <option value="30">Un mois</option>
+                <!-- Ajoutez d'autres options au besoin -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filter-lieu">Lieu :</label>
+              <input type="text" id="filter-lieu" name="lieu" placeholder="Lieu de travail"
+                [(ngModel)]="parametresRecherche.lieu" />
+            </div>
+            <div class="form-group">
+              <label for="filter-type">Contrat :</label>
+              <select id="filter-type" name="type" [(ngModel)]="parametresRecherche.type">
+                <option value=""></option>
+                <option value="CDI">CDI</option>
+                <option value="CDD">CDD</option>
+                <option value="Stage">Stage</option>
+                <option value="Freelance">Freelance</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-experience">Expérience :</label>
+              <select id="filter-experience" name="experience" [(ngModel)]="parametresRecherche.experience">
+                <option value="">Aucun</option>
+                <option value="Débutant">Débutant</option>
+                <option value="Expérimenté">Expérimenté</option>
+                <option value="Confirmé">Confirmé</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-salaire">Salaire :</label>
+              <ngx-slider [(value)]="parametresRecherche.minValue" [(highValue)]="parametresRecherche.maxValue"
+                [options]="options"></ngx-slider>
+            </div>
+
+            <div class="form-group">
+              <button type="submit" class="btn btn-primary btn-lg">
+                Filtrer
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- LISTES DES JOBS -->
+      <div class="col-md-8">
+        <mat-card *ngFor="let job of jobs" class="job-card mb-3">
+          <a [routerLink]="['/offres', job.id]">
+
+            <mat-card-header>
+              <img mat-card-avatar [src]="job.imageUrl" alt="Image de {{ job.poste }}" class="job-image">
+              <mat-card-title>{{ job.poste }}</mat-card-title>
+            </mat-card-header>
+
+            <mat-card-content>
+              <p class="card-text">
+                <i class="fas fa-building"></i> {{ job.organisation }}
+              </p>
+              <p class="card-text">
+                <i class="fa fa-map-marker"></i> {{ job.localisation }}
+              </p>
+              <p class="card-text">
+                <i class="fas fa-calendar-alt"></i> Publie :
+                {{ job.datePublication }} | <i class="fa fa-clock"></i> Limite
+                : {{ job.dateLimite }}
+              </p>
+            </mat-card-content>
+          </a>
+
+          <mat-divider></mat-divider>
+
+          <div class="example-button-row">
+            <mat-card-actions align="end">
+              <button mat-raised-button color="primary" [routerLink]="['/offres', job.id]">
+                <mat-icon>expand_more</mat-icon>
+                Voir plus
+              </button>
+
+
+              <button mat-raised-button color="accent" (click)="toggleLike(job)">
+                <mat-icon [ngClass]="{ 'liked': job.liked }">favorite</mat-icon>
+                Favoris
+              </button>
+
+              <a mat-raised-button [href]="getLinkedInShareUrl(job)" target="_blank">
+                <mat-icon>share</mat-icon>
+                Partager sur LinkedIn
+              </a>
+            </mat-card-actions>
+          </div>
+        </mat-card>
+      </div>
+    </div>
+
+<!-- PAGINATION -->
+    <div class="paginator-container">
+      <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[3, 5, 10]" [length]="totalItems"
+        (page)="onPageChange($event)" class="custom-paginator"></mat-paginator>
+
+      <div class="paginator-nav">
+        <button mat-mini-fab color="primary" (click)="goToPreviousPage()" [disabled]="currentPage === 0"
+          class="nav-button">
+          <mat-icon>keyboard_arrow_left</mat-icon>
+        </button>
+
+        <button mat-mini-fab color="primary" (click)="goToNextPage()" [disabled]="currentPage === totalPages - 1"
+          class="nav-button">
+          <mat-icon>keyboard_arrow_right</mat-icon>
+        </button>
+      </div>
+    </div>
+
+
+  </div>
+</div>

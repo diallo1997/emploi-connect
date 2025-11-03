@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Liste des candidatures pour l'offre ID : {{ offreId }}</h2>
+
+  <div *ngIf="candidatures.length === 0" class="alert alert-warning text-center">
+    Aucune candidature trouvée.
+  </div>
+
+  <div class="row">
+    <div class="col-md-4" *ngFor="let candidature of candidatures">
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h5 class="card-title text-primary">{{ candidature.user.prenom }} {{ candidature.user.nom }}</h5>
+          <p class="card-text">
+            <strong>Date de soumission :</strong> {{ candidature.dateSoumission | date }}<br>
+            <strong>État :</strong> {{ candidature.etat }}<br>
+            <strong>CV :</strong>
+            <a [href]="candidature.cv" target="_blank" class="btn btn-sm btn-info mt-2">Télécharger le CV</a><br>
+            <strong>Lettre de motivation :</strong>
+            <a *ngIf="candidature.lettreDeMotivation" [href]="candidature.lettreDeMotivation" target="_blank" class="btn btn-sm btn-info mt-2">Télécharger la lettre</a>
+          </p>
+        </div>
+        <div class="card-footer text-center">
+          <small class="text-muted">Soumis par {{ candidature.user.prenom }} {{ candidature.user.nom }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

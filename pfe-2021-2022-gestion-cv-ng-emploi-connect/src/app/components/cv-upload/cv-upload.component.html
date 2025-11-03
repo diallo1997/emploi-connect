@@ -1,0 +1,25 @@
+<div class="frame">
+  <div class="center">
+    <div class="title">
+      <h1>Publier votre Cv dans la Cvtheque</h1>
+    </div>
+
+    <form class="upload-form" (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
+      <div class="dropzone">
+        <img src="http://100dayscss.com/codepen/upload.svg" class="upload-icon" alt="Icône de téléchargement" />
+        <div style="color: black;">
+        <strong>Glissez et déposez votre CV ici</strong>
+        <p>ou</p>
+      </div>
+        <input type="file" (change)="onFileSelected($event)" id="fileInput" class="upload-input" accept=".pdf, .doc, .docx"/>
+        <label for="fileInput" class="upload-label">Sélectionnez un fichier</label>
+      </div>
+
+      <div class="selected-file" *ngIf="selectedFileName">
+        Fichier sélectionné : {{ selectedFileName }}
+      </div>
+
+      <button type="button" class="btn btn-primary mt-3" (click)="uploadCV()">Publier</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+<section class="mt-5">
+  <div class="container">
+    <div class="row" *ngIf="jobDetails">
+      <!-- Left Content -->
+      <div class="col-md-8">
+        <!-- Job Details Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="d-flex align-items-center">
+              <div class="company-img company-img-details">
+                <a href="#"><img [src]="jobDetails.imageUrl" alt="Company Logo"></a>
+              </div>
+              <div class="job-tittle ms-3">
+                <h4 class="card-title d-flex align-items-center" style="color: white;">{{ jobDetails.poste }}</h4>
+                <ul class="list-unstyled">
+                  <li class="d-flex align-items-center"><i class="fas fa-building me-2"></i> Compagnie : <span>{{ jobDetails.organisation }}</span></li>
+                  <li class="d-flex align-items-center"><i class="fas fa-map-marker-alt me-2"></i> Location : <span>{{ jobDetails.localisation }}</span></li>
+                  <li class="d-flex align-items-center"><i class="fas fa-money-bill-wave me-2"></i> Salaire : <span>{{ jobDetails.salaire }}</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <!-- Job Description -->
+            <div class="job-description">
+              <h4 class="card-title">Description du Poste</h4>
+              <p class="card-text">
+                {{jobDetails.description}}
+              </p>
+            </div>
+
+            <!-- Responsabilités -->
+            <div class="job-responsibilities">
+              <h4 class="card-title">Responsabilités</h4>
+              <ul class="list-unstyled">
+                <li *ngFor="let responsabilite of jobDetails.responsabilites">
+                  {{responsabilite}}
+                </li>
+              </ul>
+            </div>
+
+            <!-- Qualifications -->
+            <div class="job-qualifications">
+              <h4 class="card-title">Qualifications</h4>
+              <ul class="list-unstyled">
+                <li *ngFor="let qualification of jobDetails.qualifications">
+                  {{qualification}}
+                </li>
+              </ul>
+            </div>
+
+            <!-- Avantages -->
+            <div class="job-advantages">
+              <h4 class="card-title">Avantages</h4>
+              <ul class="list-unstyled">
+                <li *ngFor="let avantage of jobDetails.avantages">
+                  {{avantage}}
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Content -->
+      <div class="col-md-4">
+        <!-- Job Overview Card -->
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">Aperçu du poste</h4>
+            <ul class="list-unstyled">
+              <li><i class="fas fa-calendar-alt"></i> Date de publication : <span>{{jobDetails.datePublication | date}}</span></li>
+              <li><i class="fas fa-users"></i> Nombre de postes vacants : <span>{{jobDetails.nombrePostesVacants}}</span></li>
+              <li><i class="fas fa-file-contract"></i> Type de contrat : <span>{{jobDetails.typeContrat}}</span></li>
+              <li><i class="fas fa-clock"></i> Date limite : <span>{{jobDetails.dateLimite | date}}</span></li>
+            </ul>
+            <div class="text-center">
+              <a [routerLink]="['/candidature', jobDetails.id, userId]" class="btn mt-3">Postuler</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Company Information Card -->
+        <div class="card mt-4">
+          <div class="card-body">
+            <h4 class="card-title">Information du recruteur</h4>
+            <p>Responsable des ressources humaines (RRH) chez : {{jobDetails.organisation}}</p>
+            <ul class="list-unstyled">
+              <li>Nom : <span>{{user.username}}</span></li>
+              <li>Email : <span>{{user.email}}</span></li>
+            </ul>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,180 @@
+<div class="container">
+  <mat-card class="mt-5">
+    <mat-card-header>
+      <mat-card-title>Modifier une offre d'emploi</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form name="form" #f="ngForm" (ngSubmit)="f.form.valid && editerOffre(f)" novalidate>
+        <!-- Vos champs de formulaire ici -->
+
+        <div class="row">
+          <div class="col">
+            <mat-form-field>
+              <mat-label>Titre du poste</mat-label>
+              <input matInput placeholder="Titre du poste" [(ngModel)]="offre.poste" name="poste" required #poste="ngModel" />
+              <mat-error *ngIf="poste.invalid && (poste.dirty || poste.touched)">Le titre du poste est obligatoire.</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="col">
+            <mat-form-field>
+              <mat-label>Organisation</mat-label>
+              <input matInput placeholder="Organisation" [(ngModel)]="offre.organisation" name="organisation" required #organisation="ngModel" />
+              <mat-error *ngIf="organisation.invalid && (organisation.dirty || organisation.touched)">L'organisation est obligatoire.</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <mat-form-field class="example-full-width">
+              <mat-label>Localisation</mat-label>
+              <input [(ngModel)]="offre.localisation" name="localisation" matInput placeholder="Dakar, Senegal" required #localisation="ngModel" />
+              <mat-error *ngIf="localisation.invalid && (localisation.dirty || localisation.touched)">La localisation est obligatoire.</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="col">
+            <mat-form-field>
+              <mat-label>Type de contrat</mat-label>
+              <mat-select [(ngModel)]="offre.typeContrat" name="typeContrat" required #contrat="ngModel">
+                <mat-option value="CDI">CDI</mat-option>
+                <mat-option value="CDD">CDD</mat-option>
+                <mat-option value="Stage">Stage</mat-option>
+              </mat-select>
+              <mat-error *ngIf="contrat.invalid && (contrat.dirty || contrat.touched)">Le contrat est obligatoire.</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <mat-form-field class="job-search-field">
+              <mat-label>Niveau d'expérience</mat-label>
+              <mat-select [(ngModel)]="offre.experience" name="experience" required #experience="ngModel">
+                <mat-option value="">Aucun</mat-option> <!-- Valeur par défaut -->
+                <mat-option value="Débutant">Débutant</mat-option>
+                <mat-option value="Expérimenté">Expérimenté</mat-option>
+                <mat-option value="Confirmé">Confirmé</mat-option>
+              </mat-select>
+              <mat-error *ngIf="experience.invalid && (experience.dirty || experience.touched)">L'expérience est obligatoire.</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="col">
+            <mat-form-field>
+              <mat-label>Date Limite</mat-label>
+              <input matInput [matDatepicker]="picker" [(ngModel)]="offre.dateLimite" name="dateLimite" required />
+              <mat-hint>MM/DD/YYYY</mat-hint>
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <mat-form-field>
+              <mat-label>Nombre de postes vacants</mat-label>
+              <input type="number" matInput placeholder="Nombre de postes vacants" [(ngModel)]="offre.nombrePostesVacants" name="nombrePostesVacants" required #nombrePostesVacants="ngModel" min="0" />
+              <mat-error *ngIf="nombrePostesVacants.invalid && (nombrePostesVacants.dirty || nombrePostesVacants.touched)">Le nombre de postes vacants est obligatoire.</mat-error>
+            </mat-form-field>
+          </div>
+          <div class="col">
+            <mat-form-field floatLabel="always">
+              <mat-label>Salaire</mat-label>
+              <input type="number" class="example-right-align" matInput placeholder="0" [(ngModel)]="offre.salaire" name="salaire" required #salaire="ngModel" min="0" />
+              <span matTextPrefix>FCFA&nbsp;</span>
+              <span matTextSuffix>.00 / mois</span>
+              <mat-error *ngIf="salaire.invalid && (salaire.dirty || salaire.touched)">Le salaire est obligatoire.</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <mat-form-field>
+              <mat-label>URL du logo de l'entreprise</mat-label>
+              <input matInput placeholder="URL du logo de l'entreprise" [(ngModel)]="offre.imageUrl" name="logoUrl" required #logoUrl="ngModel" />
+              <mat-error *ngIf="logoUrl.invalid && (logoUrl.dirty || logoUrl.touched)">L'URL du logo est obligatoire.</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <mat-form-field class="example-full-width">
+          <mat-label>Description</mat-label>
+          <textarea [(ngModel)]="offre.description" name="description" required matInput #message maxlength="2000" placeholder="Description du poste"></textarea>
+          <mat-hint align="end">{{ message.value.length }} / 2000</mat-hint>
+        </mat-form-field>
+
+
+        <!-- Responsabilités -->
+<mat-form-field class="example-form-field">
+  <mat-label>Responsabilités</mat-label>
+  <mat-chip-grid #chipList>
+    <mat-chip *ngFor="let responsabilite of responsabilites" (removed)="removeResponsabilite(responsabilite)">
+      {{responsabilite}}
+      <button matChipRemove>
+        <mat-icon>cancel</mat-icon>
+      </button>
+    </mat-chip>
+    <input
+      placeholder="Nouvelle responsabilité..."
+      [formControl]="responsabiliteCtrl"
+      [matChipInputFor]="chipList"
+      [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+      (matChipInputTokenEnd)="addResponsabilite($event)"
+    />
+  </mat-chip-grid>
+</mat-form-field>
+
+<!-- Qualifications -->
+<mat-form-field class="example-form-field">
+  <mat-label>Qualifications</mat-label>
+  <mat-chip-grid #chipList2>
+    <mat-chip *ngFor="let qualification of qualifications" (removed)="removeQualification(qualification)">
+      {{qualification}}
+      <button matChipRemove>
+        <mat-icon>cancel</mat-icon>
+      </button>
+    </mat-chip>
+    <input
+      placeholder="Nouvelle qualification..."
+      [formControl]="qualificationCtrl"
+      [matChipInputFor]="chipList2"
+      [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+      (matChipInputTokenEnd)="addQualification($event)"
+    />
+  </mat-chip-grid>
+</mat-form-field>
+
+<!-- Avantages -->
+<mat-form-field class="example-form-field">
+  <mat-label>Avantages</mat-label>
+  <mat-chip-grid #chipList3>
+    <mat-chip *ngFor="let avantage of avantages" (removed)="removeAvantage(avantage)">
+      {{avantage}}
+      <button matChipRemove>
+        <mat-icon>cancel</mat-icon>
+      </button>
+    </mat-chip>
+    <input
+      placeholder="Nouvel avantage..."
+      [formControl]="avantageCtrl"
+      [matChipInputFor]="chipList3"
+      [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+      (matChipInputTokenEnd)="addAvantage($event)"
+    />
+  </mat-chip-grid>
+</mat-form-field>
+
+
+
+
+        <div class="text-center mt-3">
+          <button mat-raised-button color="primary" [disabled]="f.form.invalid">Modifier</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

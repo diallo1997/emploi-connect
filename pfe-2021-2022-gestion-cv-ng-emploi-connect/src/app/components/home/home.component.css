@@ -1,0 +1,288 @@
+.carousel-item{
+  height: 100vh;
+  min-height: 300px;
+  background: no-repeat scroll center scroll;
+  background-size: cover;
+}
+
+
+.carousel-item::before{
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: #000;
+  opacity: 0.7;
+}
+
+
+.carousel-caption{
+  bottom: 180px;
+  padding-left: 100px;
+  padding-right: 100px;
+}
+
+.carousel-caption p{
+font-size: 50px;
+font-weight: 700;
+}
+
+.carousel-caption h5{
+font-size: 20px;
+top: 2rem;
+}
+
+
+/* STYLE BOUTONS */
+
+.example-button-row button {
+  margin-right: 8px;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+/* Style pour la classe "example-button-row" */
+.example-button-row {
+  text-align: center; /* Centrer les boutons horizontalement */
+  margin-top: 20px; /* Ajouter un peu d'espace en haut */
+}
+
+/* Style pour les boutons */
+.btn-outline-primary{
+  padding: 10px 20px; /* Ajouter de l'espace à l'intérieur du bouton */
+  font-size: 18px; /* Augmenter la taille de la police */
+  border-radius: 5px; /* Arrondir les coins */
+  border: 2px solid transparent; /* Ajouter une bordure transparente */
+  transition: all 0.3s ease; /* Animation de transition fluide */
+
+  /* Ajouter un dégradé de couleur pour le fond */
+  background-image: linear-gradient(to bottom, #225271, #2980b9);
+  color: #fff; /* Couleur du texte */
+}
+
+
+.btn-outline-info {
+  padding: 10px 20px; /* Ajouter de l'espace à l'intérieur du bouton */
+  font-size: 18px; /* Augmenter la taille de la police */
+  border-radius: 5px; /* Arrondir les coins */
+  border: 2px solid transparent; /* Ajouter une bordure transparente */
+  transition: all 0.3s ease; /* Animation de transition fluide */
+
+  /* Ajouter un dégradé de couleur pour le fond */
+  background-image: linear-gradient(to bottom, #a91048, #F21B6A);
+  color: #fff; /* Couleur du texte */
+}
+
+/* Style au survol (hover) des boutons */
+.btn-outline-primary:hover, .btn-outline-info:hover {
+  background-image: linear-gradient(to bottom, #0389e2, #0389e2); /* Changement de dégradé */
+  color: #fff; /* Changement de la couleur du texte */
+  transform: scale(1.05); /* Légère agrandissement au survol */
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2); /* Ombre légère au survol */
+}
+
+.btn-outline-info:hover {
+  background-image: linear-gradient(to bottom, #F21B6A, #F21B6A); /* Changement de dégradé */
+  color: #fff; /* Changement de la couleur du texte */
+  transform: scale(1.05); /* Légère agrandissement au survol */
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2); /* Ombre légère au survol */
+}
+
+
+/* Style pour les boutons actifs (lorsqu'ils sont enfoncés) */
+.btn-outline-primary:active, .btn-outline-info:active {
+  transform: translateY(2px); /* Légère descente lorsqu'ils sont enfoncés */
+}
+
+
+/* @@@@@@@@@@@@@@@@@@@@@@@@@@@@ SECTION 2  */
+.cv-caption{
+  min-height: 70vh;
+  background-image: url('../../../assets/img/5-consejos-clave-encontrar-estudiantes-7ac20e552ee2a102b8d8d9f113890b89.jpg');
+  background-size: cover;
+  background-position: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  opacity: 0.7;
+  background-color: #000;
+  align-items: center;
+}
+
+
+.section2 h1{
+  font-size: 38px;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-top: 30px;
+}
+
+.cv-caption p {
+  font-family: "Muli",sans-serif;
+  /* color: #506172; */
+  font-size: 16px;
+  line-height: 30px;
+  margin-bottom: 15px;
+  font-weight: normal;
+}
+
+
+.cv-caption a {
+ text-decoration: none;
+}
+.border-btn2 {
+  border: 1px solid #095573;
+  color: white;
+  font: "Muli", sans-serif;
+  background: #095573;
+  padding: 19px 69px;
+  margin: 0px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-bottom: 0;
+  border-radius: 5px;
+  position: relative;
+  transition: color 0.4s linear;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+}
+
+/* Style pour le texte du bouton au survol */
+.border-btn2:hover {
+  color: white; /* Change la couleur du texte en blanc au survol */
+  background-color: #F21B6A;
+}
+
+.border-btn2::before {
+  border: 1px solid transparent;
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 101%;
+  height: 101%;
+  background: #F21B6A;
+  z-index: -1;
+  transition: transform 0.5s;
+  transition-timing-function: ease;
+  transform-origin: 0 0;
+  transition-timing-function: cubic-bezier(0.5, 1.6, 0.4, 0.7);
+  transform: scaleY(0);
+  border-radius: 0px;
+}
+
+.border-btn2:hover::before {
+  transform: scaleY(1);
+  order: 2px solid transparent;
+}
+
+/* ######################SECTION 3########################### */
+
+.section3 h1 {
+  font-size: 34px; /* Taille de police */
+  color: #333; /* Couleur du texte */
+  text-align: center; /* Alignement horizontal au centre */
+  margin-bottom: 20px; /* Marge inférieure pour espacement */
+  text-transform: uppercase; /* Texte en majuscules */
+  font-weight: bold; /* Gras */
+  margin-top: 30px;
+}
+
+/* LISTES DES OFFRES */
+
+a {
+  text-decoration: none;
+  /* Supprime le soulignement */
+  color: inherit;
+  /* Utilise la couleur par défaut du texte */
+}
+
+
+
+/* Style pour la section */
+.section3 {
+  background-color: #f2f2f2; /* Couleur de fond */
+  padding: 20px;
+}
+
+/* Style pour la liste des offres d'emploi */
+.job-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Style pour chaque carte d'emploi */
+.job-card {
+  flex-basis: calc(33.33% - 20px);
+  /* flex-basis: 40%; */
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease-in-out;
+}
+
+.job-card:hover {
+  transform: translateY(-5px); /* Légère animation au survol */
+}
+
+
+.logo-container img {
+  max-width: 100%;
+  max-height: 100px;
+  object-fit: contain;
+}
+
+/* Style pour les informations de l'offre d'emploi */
+.job-info {
+  padding: 20px;
+}
+
+/* Style pour le titre de l'offre d'emploi */
+mat-card-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Style pour les détails de l'offre d'emploi */
+mat-card-content p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* Style pour les actions de l'offre d'emploi */
+mat-divider {
+  margin: 10px 0;
+}
+
+mat-card-actions button {
+  margin-right: 10px;
+}
+
+
+.example-header-image {
+  background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
+  background-size: cover;
+}
+
+
+
+.example-button-row button {
+  min-width: 120px;
+}

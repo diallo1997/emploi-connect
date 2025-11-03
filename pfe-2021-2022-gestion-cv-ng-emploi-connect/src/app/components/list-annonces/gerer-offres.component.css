@@ -1,0 +1,89 @@
+.example-card {
+  /* max-width: 400px; */
+  min-width: 400px;
+  width: 1000px;
+}
+
+.example-header-image {
+  background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
+  background-size: cover;
+}
+
+.example-button-row {
+  max-width: 600px;
+  display: flex;
+  justify-content: center;
+  gap: 10px; /* Pour ajouter un espace entre les boutons */
+  margin-left: 175px;
+}
+
+.example-button-row .mat-mdc-button-base {
+  margin: 8px 8px 8px 0;
+}
+
+/* Votre fichier CSS */
+.container {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #f2f2f2;
+  min-height: 100vh;
+  color: black;
+}
+
+
+.header {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.add-button {
+  margin-bottom: 20px;
+    background-color: #76d621;
+    color: #fff;
+}
+
+.center-button {
+  display: flex;
+  justify-content: center;
+}
+
+.example-card {
+  width: 1000;
+  margin: 0 auto;
+  background-color: #fff;
+}
+
+.edit-button {
+  background-color: #007bff;
+  color: #fff;
+  margin-right: 8px;
+}
+
+.delete-button {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.edit-button, .delete-button {
+  min-width: 100px;
+}
+
+
+/* Pagination */
+.custom-paginator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0; /* Adjust as needed */
+}
+
+.paginator-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-button {
+  margin: 0 5px; /* Adjust spacing between buttons as needed */
+}

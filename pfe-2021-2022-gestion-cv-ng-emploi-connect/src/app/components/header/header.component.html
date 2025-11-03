@@ -1,0 +1,121 @@
+<mat-sidenav #sidenav>
+  <mat-nav-list (click)="sidenav.close()">
+    <a mat-list-item routerLink="offres" class="hovereffet">
+      <mat-icon>work</mat-icon>
+      <span>Offres à la Une</span>
+    </a>
+
+    <a mat-list-item routerLink="admin" *ngIf="showAdminBoard" class="hovereffet">
+      <mat-icon>admin_panel_settings</mat-icon>
+      <span>Espace administrateur</span>
+    </a>
+
+    <a mat-list-item routerLink="mod" *ngIf="showModeratorBoard" class="hovereffet">
+      <mat-icon>supervisor_account</mat-icon>
+      <span>Espace Recruteur</span>
+    </a>
+
+
+    <a mat-list-item routerLink="user" class="hovereffet" *ngIf="isLoggedIn">
+      <mat-icon>library_books</mat-icon>
+      <span>User Board</span>
+    </a>
+
+    <a mat-list-item routerLink="parametres" *ngIf="isLoggedIn" class="hovereffet">
+      <mat-icon>settings</mat-icon>
+      <span>Parametres</span>
+    </a>
+
+    <a mat-list-item routerLink="profile" *ngIf="isLoggedIn" class="hovereffet">
+      <mat-icon>account_circle</mat-icon>
+      <span>profile</span>
+    </a>
+
+    <a mat-list-item routerLink="about" class="hovereffet">
+      <mat-icon>question_answer</mat-icon>
+      <span>Besoin d'aide ?</span>
+    </a>
+  </mat-nav-list>
+</mat-sidenav>
+
+
+
+<mat-toolbar color="primary">
+
+  <button mat-icon-button (click)="sidenav.open()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+
+  <div class="centered-content">
+    <span>
+
+      <a routerLink="home"><img class="logo" src="../assets/img/logo-inwt.png"></a>
+
+      <a mat-button routerLink="home" class="hovereffet">
+        <i class="fas fa-home"></i>
+        Accueil
+      </a>
+
+      <a mat-button routerLink="offres" class="hovereffet">
+        <i class="fas fa-briefcase"></i>
+        Offres d'emploi
+      </a>
+
+      <a mat-button [matMenuTriggerFor]="dropdown1" class="hovereffet">
+        <i class="fas fa-user"></i>
+        Candidat
+        <i class="fa-solid fa-angle-down"></i>
+      </a>
+      <mat-menu #dropdown1>
+        <button mat-menu-item routerLink="cv/upload" class="hovereffet2"><i class="fas fa-upload"></i> Publier mon cv</button>
+        <button mat-menu-item routerLink="candidatures" class="hovereffet2"><i class="fas fa-folder-open"></i> Gerer mes  Candidadures</button>
+        <button mat-menu-item routerLink="alertes" class="hovereffet2"><i class="fas fa-bell"></i> Mes alertes</button>
+      </mat-menu>
+
+      <a mat-button [matMenuTriggerFor]="dropdown2" class="hovereffet">
+        <i class="fas fa-user-tie"></i> Recruteur
+        <i class="fas fa-angle-down"></i>
+      </a>
+      <mat-menu #dropdown2>
+        <button mat-menu-item routerLink="offres/publieroffre" class="hovereffet2">
+          <i class="fas fa-bullhorn"></i> Publier une offre
+        </button>
+        <button mat-menu-item routerLink="annonces" class="hovereffet2">
+          <i class="fas fa-file-alt"></i> Gerer mes annonces
+        </button>
+        <button mat-menu-item routerLink="list_cvs" class="hovereffet2">
+          <i class="fas fa-address-book"></i> Consulter la CVtheque
+        </button>
+      </mat-menu>
+
+
+    </span>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="right-content">
+    <span>
+      <button class="button button1 me-3" mat-raised-button color="primary" *ngIf="!isLoggedIn" [matMenuTriggerFor]="dropdown3">
+        <mat-icon>how_to_reg</mat-icon>
+        S'inscrire
+      </button>
+      <mat-menu #dropdown3>
+        <button mat-menu-item routerLink="register/candidat" class="hovereffet2">Inscription Candidat</button>
+        <button mat-menu-item routerLink="register" class="hovereffet2">Inscription Recruteur</button>
+      </mat-menu>
+
+      <button class="button button1 me-3" mat-raised-button color="primary"  routerLink="login" *ngIf="!isLoggedIn">
+        <mat-icon>login</mat-icon>
+        Se connecter
+      </button>
+
+      <button class="btn btn-outline-dark" mat-raised-button color="primary" (click)="logout()" *ngIf="isLoggedIn">
+        <mat-icon>logout</mat-icon>
+        Deconnexion
+      </button>
+
+    </span>
+  </div>
+
+</mat-toolbar>

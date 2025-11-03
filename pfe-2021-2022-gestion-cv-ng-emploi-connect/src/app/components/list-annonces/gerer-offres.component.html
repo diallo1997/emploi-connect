@@ -1,0 +1,55 @@
+<div class="container">
+  <h2 class="header">Mes annonces d'emploi</h2>
+  <div class="center-button">
+    <button mat-raised-button color="primary" (click)="ajouterOffre()" class="add-button">
+      <i class="fa fa-plus"></i>
+      Publier une offre</button>
+  </div>
+
+  <div class="grandDiv">
+    <div class="paginator-container">
+      <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[3, 5, 10]" [length]="totalItems"
+        (page)="onPageChange($event)" class="custom-paginator"></mat-paginator>
+
+      <div class="paginator-nav">
+        <button mat-mini-fab color="primary" (click)="goToPreviousPage()" [disabled]="currentPage === 0"
+          class="nav-button">
+          <mat-icon>keyboard_arrow_left</mat-icon>
+        </button>
+
+        <button mat-mini-fab color="primary" (click)="goToNextPage()" [disabled]="currentPage === totalPages - 1"
+          class="nav-button">
+          <mat-icon>keyboard_arrow_right</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <mat-card class="example-card mb-3" *ngFor="let offre of offres">
+      <mat-card-header>
+        <img mat-card-avatar [src]="offre.imageUrl" alt="Image de {{ offre.poste }}">
+        <mat-card-title>{{ offre.poste }}</mat-card-title>
+        <mat-card-subtitle style="color: black;">Date de publication : {{ offre.datePublication }}</mat-card-subtitle>
+      </mat-card-header>
+
+
+     <mat-card-actions  class="example-button-row">
+  <button mat-raised-button color="primary" routerLink="../offres/modifieroffre/{{offre.id}}" class="edit-button">
+    <mat-icon>edit</mat-icon>
+    Éditer
+  </button>
+  <button mat-raised-button color="warn" (click)="supprimerOffre(offre.id)">
+    <mat-icon>delete</mat-icon>
+    Supprimer
+  </button>
+
+  <button mat-raised-button color="accent" [routerLink]="['/candidatures/offre', offre.id]">
+    <mat-icon>visibility</mat-icon>
+    Voir les candidatures
+  </button>
+
+
+
+</mat-card-actions>
+
+    </mat-card>
+  </div>

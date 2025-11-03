@@ -1,0 +1,170 @@
+mat-card {
+  background-color: #F4F4F4;
+  color: black;
+}
+
+button {
+  color: #095573;
+}
+
+/* RECHERCHE */
+
+.job-search-card {
+  display: flex;
+  /* flex-direction: column; */
+  /* justify-content: center; */
+  align-items: center;
+  /* height: 100vh; */
+  margin: 20px;
+  padding: 20px;
+}
+
+.job-search-content {
+  text-align: center;
+}
+
+.job-search-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.job-search-field {
+  flex: 1;
+  min-width: 400px;
+}
+
+.search-button {
+  min-width: 200px;
+  margin-top: 10px;
+  margin-left: 10px
+}
+
+/* @@@@@@@@@@@@@@@@@@@@ */
+
+/* Styles pour la barre latérale des filtres */
+.sidebar {
+  background-color: #fff;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+button[type="submit"] {
+  display: block;
+  /* width: 100%; */
+  padding: 10px;
+  background-color: #095573;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.example-button-row {
+  display: table-cell;
+  max-width: 600px;
+}
+
+.example-button-row .mat-mdc-button-base {
+  margin: 8px 8px 8px 0;
+}
+
+img{
+  height: 200px;
+}
+/* PAGINATION */
+/* Ajoutez ces styles dans votre feuille de style CSS */
+
+
+
+
+
+/* GRAND DIV */
+.grandDiv{
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #f2f2f2;
+  min-height: 100vh;
+  color: black;
+}
+
+
+/* Pagination */
+.custom-paginator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0; /* Adjust as needed */
+}
+
+.paginator-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-button {
+  margin: 0 5px; /* Adjust spacing between buttons as needed */
+}
+
+/* Additional styling can be added to fit your design */
+
+.example-header-image {
+  background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
+  background-size: cover;
+}
+
+.job-card{
+  padding: 20px;
+  background-color: #fff;
+  color: black;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+a {
+  text-decoration: none; /* Supprime la soulignement par défaut des liens */
+  color: inherit; /* Hérite de la couleur du texte parent */
+  cursor: pointer; /* Change le curseur lorsque survolé */
+}
+
+.example-button-row .mat-mdc-button-base {
+  margin: 8px 8px 8px 0;
+}
+
+.liked {
+  color: red;
+}
+
+
+.job-image {
+  width: 50px; /* Ajustez selon vos besoins */
+  height: 50px; /* Ajustez selon vos besoins */
+  border-radius: 50%;
+}

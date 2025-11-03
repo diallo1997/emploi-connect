@@ -1,0 +1,13 @@
+<form (ngSubmit)="soumettreCandidature()" class="form-container my-5">
+  <div class="form-group">
+    <label for="cv">Sélectionnez votre CV :</label>
+    <input type="file" (change)="onCvFileSelected($event)" required />
+  </div>
+
+  <div class="form-group">
+    <label for="lettre">Sélectionnez votre lettre de motivation (optionnel) :</label>
+    <input type="file" (change)="onLettreFileSelected($event)" />
+  </div>
+
+  <button type="submit" class="btn-submit">Soumettre</button>
+</form>

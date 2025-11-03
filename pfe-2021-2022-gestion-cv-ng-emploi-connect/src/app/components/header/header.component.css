@@ -1,0 +1,59 @@
+.logo{
+  width: auto;
+  height: 50px;
+}
+
+.mat-toolbar {
+  color: #095573;
+
+  background-color: #fff;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.centered-content,
+.right-content {
+  text-align: center;
+}
+
+.spacer {
+  flex: 1;
+  min-width: 10px;
+}
+
+
+/* @@@@@@@@@@@@@@@@@@@@@@@@@ */
+
+
+/* Style pour les boutons "S'inscrire" et "Se connecter" */
+
+
+.right-content button:hover{
+  background-color: #F21B6A; /* Couleur de fond au survol */
+  color: #fff; /* Couleur du texte au survol */
+  transform: scale(1.05); /* Légère agrandissement au survol */
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2); /* Ombre légère au survol */
+}
+
+.right-content button:active{
+  background-color: #f2f2f2; /* Couleur de fond au clic */
+  color: #F21B6A; /* Couleur du texte au clic */
+  transform: scale(1); /* Retour à la taille normale au clic */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Ombre légère au clic */
+}
+
+/*  */
+.hovereffet:hover{
+  background-color: #F21B6A; /* Couleur de fond au survol # */
+  color: #fff; /* Couleur du texte au survol */
+  transform: scale(1.05); /* Légère agrandissement au survol */
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2); /* Ombre légère au survol */
+}
+
+.hovereffet2:hover{
+  background-color: #F21B6A; /* Couleur de fond au survol # */
+  color: #fff; /* Couleur du texte au survol */
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2); /* Ombre légère au survol */
+}

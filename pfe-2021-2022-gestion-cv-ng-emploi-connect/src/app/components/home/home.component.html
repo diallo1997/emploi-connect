@@ -1,0 +1,119 @@
+<section class="section1 mb-5">
+  <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+        aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+        aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+        aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="../../assets/img/NDcxYzdkZWItOThlZC00OWZjLTk4MjEtMzNlMTVmNTQ3ODIy_shutterstock_374798944_cadres.avif"
+          class="d-block w-100" alt="image1">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Explorez et postulez</h5>
+          <p>Trouvez les emplois les plus passionnants</p>
+
+          <div class="example-button-row">
+            <button class="btn btn-outline-primary" routerLink="/offres">Trouvez un emploi</button>
+            <button class="btn btn-outline-info" routerLink="/cv/upload">Publier mon cv</button>
+          </div>
+
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="../../assets/img/emploi_etudiant-770x433.jpg" class="d-block w-100" alt="image2">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Visez l'excellence</h5>
+          <p>Trouvez l'emploi qui vous épanouit et vous inspire chaque jour</p>
+
+          <div class="example-button-row">
+            <button class="btn btn-outline-primary">Trouvez un emploi</button>
+            <button class="btn btn-outline-info">Publier mon cv</button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="../../assets/img/job-dating-850.jpg" class="d-block w-100" alt="image3">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Écrivez l'histoire de votre vie</h5>
+          <p>Transformez vos rêves en réalité, dès aujourd'hui</p>
+
+
+          <div class="example-button-row">
+            <button class="btn btn-outline-primary">Trouvez un emploi</button>
+            <button class="btn btn-outline-info">Publier mon cv</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</section>
+
+<section class="section2 mb-5">
+  <h1>Démarquez vous des autres avec votre cv en ligne !</h1>
+  <!-- Online CV Area Start -->
+  <div class="cv-caption text-center">
+    <h2 class="pera1" style="color: #095573; background-color: white;">Faites une différence avec votre CV en ligne !</h2>
+    <a href="/cv/upload" class="border-btn2 border-btn4">Charger ton cv</a>
+  </div>
+  <!-- Online CV Area End-->
+</section>
+
+
+<section id="top6" class="section3 mb-5">
+  <h1>TOP DES OFFRES LES PLUS RECENTS </h1>
+  <div class="job-list">
+    <mat-card *ngFor="let job of jobs" class="job-card mb-3">
+      <mat-card-content>
+        <a [routerLink]="['/offres',job.id]">
+
+          <mat-card-header>
+            <div mat-card-avatar class="example-header-image"></div>
+            <mat-card-title>{{ job.poste }}</mat-card-title>
+          </mat-card-header>
+
+          <mat-card-content>
+            <p class="card-text">
+              <i class="fa fa-map-marker"></i> {{ job.localisation }}
+            </p>
+            <p class="card-text">
+                <i class="fas fa-calendar-alt"></i> Publie :
+                {{ job.datePublication }} | <i class="fa fa-clock"></i> Limite
+                : {{ job.dateLimite }}
+            </p>
+
+          </mat-card-content>
+        </a>
+        <mat-divider></mat-divider>
+
+        <mat-card-actions>
+          <button mat-raised-button color="primary" [routerLink]="['/offres',job.id]">
+            <mat-icon>expand_more</mat-icon>
+            Voir plus
+          </button>
+          <button mat-button>
+            <mat-icon>favorite</mat-icon>
+            Favoris
+          </button>
+
+          <button mat-button>
+            <mat-icon>share</mat-icon>
+            Partager</button>
+        </mat-card-actions>
+
+      </mat-card-content>
+    </mat-card>
+  </div>
+</section>
